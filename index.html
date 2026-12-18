@@ -4,16 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Is the Mill Valley bike path flooded?</title>
-<meta name="description" content="A live answer from the San Francisco tide gauge. Is the Mill Valley bike path under water right now, and when will it flood next?">
+<meta name="description" content="Mill Valley bike path flood status">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0d1117" media="(prefers-color-scheme: dark)">
 <meta property="og:title" content="Is the Mill Valley bike path flooded?">
-<meta property="og:description" content="A live answer from the San Francisco tide gauge, with flood times for the next 48 hours.">
+<meta property="og:description" content="Mill Valley bike path flood status">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://brycecapuano2020.github.io/mv-path-flood/">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230b5cad'/%3E%3Cpath d='M3 15q3.25-4 6.5 0t6.500 0 6.500 0 6.500 0v4q-3.250-4-6.500 0t-6.500 0-6.500 0-6.500 0z' fill='%23fff'/%3E%3Cpath d='M3 24q3.250-4 6.500 0t6.500 0 6.500 0 6.500 0v4H3z' fill='%23fff' opacity='.6'/%3E%3C/svg%3E">
 <!-- Pages caches files for ten minutes. Raise v on style.css, app.js and the flood.js import together when any of them changes. -->
-<link rel="stylesheet" href="style.css?v=3">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <main>
@@ -21,8 +21,8 @@
 
   <section class="answer" id="answer" aria-live="polite" aria-atomic="true" data-state="unknown">
     <p class="big" id="answer-word">...</p>
-    <p class="line" id="answer-line">Checking the gauge.</p>
-    <noscript><p class="line">This page needs JavaScript to read the gauge.</p></noscript>
+    <p class="line" id="answer-line">-</p>
+    <noscript><p class="line">JavaScript required</p></noscript>
   </section>
 
   <section class="figures" aria-label="Gauge figures">
@@ -42,18 +42,17 @@
 
   <section class="next" aria-labelledby="next-h">
     <h2 id="next-h">Expected flooding</h2>
-    <p class="note" id="next-note" hidden>The live reading is missing, so these times come from the tide table alone.</p>
-    <ul id="floods"><li class="none">Loading.</li></ul>
+    <ul id="floods"><li class="none">-</li></ul>
   </section>
 
   <footer>
-    <p class="updated">Updated <span id="updated">-</span>. Last gauge reading <span id="reading">-</span>.</p>
+    <p class="updated">Updated <span id="updated">-</span> Gauge <span id="reading">-</span></p>
     <p class="links">
       <a href="https://tidesandcurrents.noaa.gov/stationhome.html?id=9414290">NOAA station page</a>
       <a href="https://github.com/BryceCapuano2020/mv-path-flood">Source on GitHub</a>
     </p>
   </footer>
 </main>
-<script type="module" src="app.js?v=4"></script>
+<script type="module" src="app.js?v=5"></script>
 </body>
 </html>

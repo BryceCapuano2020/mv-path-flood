@@ -1,4 +1,4 @@
-import { getStatus, formatTime, formatClock, formatRange, lineFor } from './flood.js?v=4';
+import { getStatus, formatTime, formatClock, formatRange, lineFor } from './flood.js?v=5';
 
 const BASE = 'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter' +
   '?station=9414290&datum=MLLW&units=english&format=json&application=mv-path-flood&time_zone=gmt';
@@ -56,12 +56,11 @@ function render(s) {
   $('fig-now').textContent = ft(s.latest && s.latest.value);
   $('fig-line').textContent = ft(s.line);
   $('fig-gap').textContent = signed(s.gap);
-  $('next-note').hidden = !s.tableOnly;
 
   const list = $('floods');
   list.replaceChildren();
   if (!s.windows.length) {
-    list.append(el('li', 'none', 'None in the next 48 hours.'));
+    list.append(el('li', 'none', 'None'));
     return;
   }
   for (const w of s.windows) {
