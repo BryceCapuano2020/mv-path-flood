@@ -246,8 +246,8 @@ test('over the line through the whole horizon: YES with a null until', () => {
 
 test('lineFor copy for each state', () => {
   const until = Date.UTC(2026, 5, 15, 20, 0);
-  assert.equal(lineFor({ state: 'yes', until: null }), 'Flooding continues through the next two days');
-  assert.equal(lineFor({ state: 'no', until: null }), 'No flooding expected in the next 48 hours');
+  assert.equal(lineFor({ state: 'yes', until: null }), 'Flooding all 48 hours');
+  assert.equal(lineFor({ state: 'no', until: null }), 'No flooding in 48 hours');
   assert.equal(lineFor({ state: 'no', until }), `Next flooding expected ${formatTime(until)}`);
   assert.match(lineFor({ state: 'no', until }), /^Next flooding expected \w{3} \d{1,2}:\d{2} [AP]M$/);
 });

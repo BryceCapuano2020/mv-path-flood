@@ -114,18 +114,16 @@ export function formatRange({ start, end, ongoing }) {
 
 export function lineFor(s) {
   if (s.state === 'unknown') {
-    return s.reason === 'stale'
-      ? 'The gauge has not reported lately. Showing the tide table only.'
-      : "Can't reach the gauge. Showing the tide table only.";
+    return s.reason === 'stale' ? 'Gauge not reporting' : 'Gauge unreachable';
   }
   if (s.state === 'yes') {
     return s.until == null
-      ? 'Flooding continues through the next two days'
-      : `Water should drop below the line around ${formatClock(s.until)}.`;
+      ? 'Flooding all 48 hours'
+      : `Drops below line ${formatClock(s.until)}`;
   }
-  if (s.state === 'soon') return `Water should reach the line around ${formatClock(s.until)}.`;
-  if (s.mayBeWet) return 'The tide just dropped. The path may still be wet.';
+  if (s.state === 'soon') return `Reaches line ${formatClock(s.until)}`;
+  if (s.mayBeWet) return 'Path may be wet';
   return s.until == null
-    ? 'No flooding expected in the next 48 hours'
+    ? 'No flooding in 48 hours'
     : `Next flooding expected ${formatTime(s.until)}`;
 }
