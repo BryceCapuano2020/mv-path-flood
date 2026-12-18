@@ -1,4 +1,4 @@
-import { getStatus, formatTime, formatClock, formatRange } from './flood.js?v=3';
+import { getStatus, formatTime, formatClock, formatRange, lineFor } from './flood.js?v=4';
 
 const BASE = 'https://api.tidesandcurrents.noaa.gov/api/prod/datagetter' +
   '?station=9414290&datum=MLLW&units=english&format=json&application=mv-path-flood&time_zone=gmt';
@@ -32,24 +32,6 @@ async function fetchAll(now) {
   ]);
   const [readings, predictions] = results.map((r) => (r.status === 'fulfilled' ? r.value : null));
   return { readings, predictions };
-}
-
-function lineFor(s) {
-  if (s.state === 'unknown') {
-    return s.reason === 'stale'
-      ? 'The gauge has not reported lately. Showing the tide table only.'
-      : "Can't reach the gauge. Showing the tide table only.";
-  }
-  if (s.state === 'yes') {
-    return s.until == null
-      ? 'Water stays over the line for the next two days.'
-      : `Water should drop below the line around ${formatClock(s.until)}.`;
-  }
-  if (s.state === 'soon') return `Water should reach the line around ${formatClock(s.until)}.`;
-  if (s.mayBeWet) return 'The tide just dropped. The path may still be wet.';
-  return s.until == null
-    ? 'Nothing expected over the line in the next 48 hours.'
-    : `Next expected over the line ${formatTime(s.until)}.`;
 }
 
 const ft = (n) => (n == null || Number.isNaN(n) ? '-' : n.toFixed(2));

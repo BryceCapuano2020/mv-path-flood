@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   FLOOD_LINE, parseNoaaTime, toSeries, computeGap, forecastWindows,
-  getStatus, formatTime, formatClock, formatRange,
+  getStatus, lineFor, formatTime, formatClock, formatRange,
 } from '../flood.js';
 
 // All values are synthetic. A tide is a cosine at six-minute steps, peaking at `peakAt`.
@@ -242,4 +242,12 @@ test('over the line through the whole horizon: YES with a null until', () => {
   const s = getStatus(feeds({ peakAt: NOW, mid: 7, amp: 0.1 }));
   assert.equal(s.state, 'yes');
   assert.equal(s.until, null);
+});
+
+test('lineFor copy for each state', () => {
+  const until = Date.UTC(2026, 5, 15, 20, 0);
+  assert.equal(lineFor({ state: 'yes', until: null }), 'Flooding continues through the next two days');
+  assert.equal(lineFor({ state: 'no', until: null }), 'No flooding expected in the next 48 hours');
+  assert.equal(lineFor({ state: 'no', until }), `Next flooding expected ${formatTime(until)}`);
+  assert.match(lineFor({ state: 'no', until }), /^Next flooding expected \w{3} \d{1,2}:\d{2} [AP]M$/);
 });
